@@ -26,10 +26,14 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.ranger.common.RangerCommonEnums;
 import org.apache.ranger.common.db.BaseDao;
 import org.apache.ranger.entity.XXModuleDef;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class XXModuleDefDao extends BaseDao<XXModuleDef>{
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XXModuleDefDao.class);
 
 	public XXModuleDefDao(RangerDaoManagerBase daoManager) {
 		super(daoManager);
@@ -102,7 +106,7 @@ public class XXModuleDefDao extends BaseDao<XXModuleDef>{
 					.getResultList();
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.error("Failed to find permitted module URLs for user", e);
 			return null;
 		}
 	}

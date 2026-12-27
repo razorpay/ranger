@@ -21,8 +21,11 @@ import java.io.IOException;
 
 import org.apache.hadoop.conf.Configuration;
 import org.apache.ranger.kms.dao.DaoManager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class VerifyIsHSMMasterkeyCorrect {
+        private static final Logger LOGGER = LoggerFactory.getLogger(VerifyIsHSMMasterkeyCorrect.class);
         private static final String ENCRYPTION_KEY = "ranger.db.encrypt.key.password";
         private static final String PARTITION_PASSWORD = "ranger.ks.hsm.partition.password";
         private static final String PARTITION_NAME = "ranger.ks.hsm.partition.name";
@@ -47,7 +50,7 @@ public class VerifyIsHSMMasterkeyCorrect {
                         }
                         new VerifyIsHSMMasterkeyCorrect().getHSMMasterkey(hsmType, partitionName);
                 } catch (Exception e) {
-                        e.printStackTrace();
+                        LOGGER.error("Failed to verify HSM masterkey", e);
                 }
         }
 

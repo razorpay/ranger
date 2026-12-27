@@ -212,12 +212,12 @@ public class MySQLPLRunner {
                         rs.close();
                     	}
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        LOGGER.log(Level.SEVERE, "Failed to close result set", e);
                     }
                     try {
                         statement.close();
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        LOGGER.log(Level.SEVERE, "Failed to close statement", e);
                         // Ignore to workaround a bug in Jakarta DBCP
                     }
                     Thread.yield();
@@ -327,7 +327,7 @@ public class MySQLPLRunner {
     	
     	  }
           catch (SQLException sqle) {
-        	  sqle.printStackTrace();
+        	  LOGGER.log(Level.SEVERE, "SQL error while running MySQL PL script", sqle);
           }
           catch (ClassNotFoundException cnfe) {
               System.err.println("Cannot find the driver class \"" + driverName + "\" in the current classpath.");
@@ -338,9 +338,9 @@ public class MySQLPLRunner {
           }
           catch (IllegalAccessException iae) {
               System.err.println("Cannot instantiate the driver class \"" + driverName + "\" because of an IllegalAccessException");
-              iae.printStackTrace(System.err);
+              LOGGER.log(Level.SEVERE, "Failed to access JDBC driver class " + driverName, iae);
           }catch (Exception sqle) {
-        	  sqle.printStackTrace();
+        	  LOGGER.log(Level.SEVERE, "Unexpected error while running MySQL PL script", sqle);
           }
           finally {
               if (con != null) {

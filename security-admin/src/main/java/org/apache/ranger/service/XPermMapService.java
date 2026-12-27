@@ -37,6 +37,8 @@ import org.apache.ranger.util.RangerEnumUtil;
 import org.apache.ranger.view.VXGroup;
 import org.apache.ranger.view.VXPermMap;
 import org.apache.ranger.view.VXUser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -44,6 +46,8 @@ import org.springframework.stereotype.Service;
 @Service
 @Scope("singleton")
 public class XPermMapService extends XPermMapServiceBase<XXPermMap, VXPermMap> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XPermMapService.class);
 
 	@Autowired
 	XGroupService xGroupService;
@@ -246,11 +250,11 @@ public class XPermMapService extends XPermMapServiceBase<XXPermMap, VXPermMap> {
 				
 			}
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			LOGGER.error("Invalid argument while building permission map transaction log", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			LOGGER.error("Illegal access while building permission map transaction log", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			LOGGER.error("Security error while building permission map transaction log", e);
 		}
 		
 		return trxLogList;

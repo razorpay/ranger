@@ -334,7 +334,7 @@ public class Jisql {
         catch (IllegalAccessException iae) {
         	isExit=true;
             System.err.println("Cannot instantiate the driver class \"" + driverName + "\" because of an IllegalAccessException");
-            iae.printStackTrace(System.err);
+            LOGGER.log(Level.SEVERE, "Failed to access JDBC driver class " + driverName, iae);
         }
         finally {
             if (connection != null) {

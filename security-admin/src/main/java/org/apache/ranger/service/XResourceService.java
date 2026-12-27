@@ -50,6 +50,8 @@ import org.apache.ranger.view.VXPermMap;
 import org.apache.ranger.view.VXResource;
 import org.apache.ranger.view.VXResourceList;
 import org.apache.ranger.view.VXResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -57,6 +59,8 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class XResourceService extends
 		XResourceServiceBase<XXResource, VXResource> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XResourceService.class);
 
 	@Autowired
 	XPermMapService xPermMapService;
@@ -579,13 +583,13 @@ public class XResourceService extends
 			}
 				
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			LOGGER.error("Invalid argument while building resource transaction log", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			LOGGER.error("Illegal access while building resource transaction log", e);
 		} catch (NoSuchFieldException e) {
-			e.printStackTrace();
+			LOGGER.error("Field not found while building resource transaction log", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			LOGGER.error("Security error while building resource transaction log", e);
 		}
 		
 		if(trxLogList.isEmpty()){
