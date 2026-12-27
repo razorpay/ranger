@@ -47,7 +47,7 @@ public class VerifyIsHSMMasterkeyCorrect {
                         }
                         new VerifyIsHSMMasterkeyCorrect().getHSMMasterkey(hsmType, partitionName);
                 } catch (Exception e) {
-                        e.printStackTrace();
+                        org.slf4j.LoggerFactory.getLogger(VerifyIsHSMMasterkeyCorrect.class).error("Error in main", e);
                 }
         }
 

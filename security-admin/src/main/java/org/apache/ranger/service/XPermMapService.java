@@ -246,11 +246,11 @@ public class XPermMapService extends XPermMapServiceBase<XXPermMap, VXPermMap> {
 				
 			}
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XPermMapService.class).error("Error in getTransactionLog", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XPermMapService.class).error("Error in getTransactionLog", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XPermMapService.class).error("Error in getTransactionLog", e);
 		}
 		
 		return trxLogList;

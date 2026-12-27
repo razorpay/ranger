@@ -245,7 +245,7 @@ public class XResourceService extends
 //				if(similarPolicyFound){
 //					throw restErrorUtil.createRESTException(
 //							"Similar policy already exists for the resource : " + resName,
-//							MessageEnums.ERROR_DUPLICATE_OBJECT);
+//						MessageEnums.ERROR_DUPLICATE_OBJECT);
 //				}
 //			}
 //		}
@@ -575,17 +575,17 @@ public class XResourceService extends
 				xTrxLog.setParentObjectName(parentObjectName);
 				xTrxLog.setObjectName(objectName);
 				trxLogList.add(xTrxLog);
-			
+				
 			}
 				
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XResourceService.class).error("Error in getTransactionLog", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XResourceService.class).error("Error in getTransactionLog", e);
 		} catch (NoSuchFieldException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XResourceService.class).error("Error in getTransactionLog", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			org.slf4j.LoggerFactory.getLogger(XResourceService.class).error("Error in getTransactionLog", e);
 		}
 		
 		if(trxLogList.isEmpty()){

@@ -86,7 +86,7 @@ public class CredentialReader {
 				  }
 			  }
 		  }catch(Exception ex){
-			  ex.printStackTrace();
+			  org.slf4j.LoggerFactory.getLogger(CredentialReader.class).error("Error in getDecryptedString", ex);
 			  credential=null;
 		  }
 		  return credential;
