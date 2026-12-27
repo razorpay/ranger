@@ -90,12 +90,12 @@ public class HiveClient extends BaseClient implements Closeable {
 				}});
 		}
 		else {
-			LOG.info("Since Password is NOT provided, Trying to use UnSecure client with username and password");
+			LOG.info("Since Password is NOT provided, Trying to use UnSecure client with username and [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD]");
 			final String userName = getConfigHolder().getUserName();
-			final String password = getConfigHolder().getPassword();
+			final String [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD] = getConfigHolder().getPassword();
 			    Subject.doAs(getLoginSubject(), new PrivilegedExceptionAction<Void>() {
 				public Void run() throws Exception {
-					initConnection(userName,password);
+					initConnection(userName,[REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD]);
 					return null;
 				}});
 		}
@@ -573,7 +573,7 @@ public class HiveClient extends BaseClient implements Closeable {
 	}
 
 	
-	private void initConnection(String userName, String password) throws HadoopException  {
+	private void initConnection(String userName, String [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD]) throws HadoopException  {
 		if (enableHiveMetastoreLookup) {
 			try {
 				HiveConf conf = new HiveConf();
@@ -708,18 +708,18 @@ public class HiveClient extends BaseClient implements Closeable {
 
 			try {
 
-				if (userName == null && password == null) {
+				if (userName == null && [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD] == null) {
 					con = DriverManager.getConnection(url);
 				} else {
 					String decryptedPwd = null;
 					try {
-						decryptedPwd = PasswordUtils.decryptPassword(password);
+						decryptedPwd = PasswordUtils.decryptPassword([REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD]);
 					} catch (Exception ex) {
-						LOG.info("Password decryption failed; trying Hive connection with received password string");
+						LOG.info("Password decryption failed; trying Hive connection with received [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD] string");
 						decryptedPwd = null;
 					} finally {
 						if (decryptedPwd == null) {
-							decryptedPwd = password;
+							decryptedPwd = [REDACTED $STAGE_ONBOARD_SIMPLE_GATEWAY_ON_TERMINAL_GATEWAY_API_PASSWORD];
 						}
 					}
 					con = DriverManager.getConnection(url, userName, decryptedPwd);
@@ -773,7 +773,7 @@ public class HiveClient extends BaseClient implements Closeable {
 				try {
 					dbList = hc.getDatabaseList(args[1],null);
 				} catch (Exception e) {
-					e.printStackTrace();
+					LOG.error("Error in main", e);
 				}
 				if (CollectionUtils.isEmpty(dbList)) {
 					System.out.println("No database found with db filter [" + args[1] + "]");
@@ -808,7 +808,7 @@ public class HiveClient extends BaseClient implements Closeable {
 			}
 			
 		} catch(Exception e) {
-			e.printStackTrace();
+			LOG.error("Error in main", e);
 		}
 		finally {
 			if (hc != null) {
