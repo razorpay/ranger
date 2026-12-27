@@ -34,6 +34,8 @@ import org.apache.ranger.entity.XXTrxLog;
 import org.apache.ranger.entity.XXUser;
 import org.apache.ranger.util.RangerEnumUtil;
 import org.apache.ranger.view.VXAuditMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -42,6 +44,8 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class XAuditMapService extends
 		XAuditMapServiceBase<XXAuditMap, VXAuditMap> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XAuditMapService.class);
 
 	@Autowired
 	RangerEnumUtil xaEnumUtil;
@@ -138,11 +142,11 @@ public class XAuditMapService extends
 				
 			}
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			LOGGER.error("Invalid argument while building audit map transaction log", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			LOGGER.error("Illegal access while building audit map transaction log", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			LOGGER.error("Security error while building audit map transaction log", e);
 		}
 		
 		return trxLogList;

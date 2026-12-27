@@ -21,8 +21,11 @@ import java.io.IOException;
 
 import org.apache.hadoop.conf.Configuration;
 import org.apache.ranger.kms.dao.DaoManager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class VerifyIsDBMasterkeyCorrect {
+        private static final Logger LOGGER = LoggerFactory.getLogger(VerifyIsDBMasterkeyCorrect.class);
         RangerMasterKey rangerMasterKey;
         RangerKeyStore dbStore;
         DaoManager daoManager;
@@ -47,7 +50,7 @@ public class VerifyIsDBMasterkeyCorrect {
                         }
                         new VerifyIsDBMasterkeyCorrect().verifyMasterkey(password);
                 } catch (Exception e) {
-                        e.printStackTrace();
+                        LOGGER.error("Failed to verify DB masterkey", e);
                 }
         }
 

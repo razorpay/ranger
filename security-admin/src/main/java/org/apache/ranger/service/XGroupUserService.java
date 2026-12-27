@@ -42,6 +42,8 @@ import org.apache.ranger.entity.XXUser;
 import org.apache.ranger.ugsyncutil.model.GroupUserInfo;
 import org.apache.ranger.util.RangerEnumUtil;
 import org.apache.ranger.view.VXGroupUser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -50,6 +52,8 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class XGroupUserService extends
 		XGroupUserServiceBase<XXGroupUser, VXGroupUser> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XGroupUserService.class);
 
 	private final Long createdByUserId;
 
@@ -254,11 +258,11 @@ public class XGroupUserService extends
 				
 			}
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			LOGGER.error("Invalid argument while building group user transaction log", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			LOGGER.error("Illegal access while building group user transaction log", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			LOGGER.error("Security error while building group user transaction log", e);
 		}
 		
 		return trxLogList;

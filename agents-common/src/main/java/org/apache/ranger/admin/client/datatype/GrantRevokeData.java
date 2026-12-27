@@ -29,6 +29,8 @@ import org.codehaus.jackson.annotate.JsonAutoDetect;
 import org.codehaus.jackson.annotate.JsonAutoDetect.Visibility;
 import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 import org.codehaus.jackson.map.annotate.JsonSerialize;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 @JsonAutoDetect(getterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE, fieldVisibility = Visibility.ANY)
@@ -36,6 +38,7 @@ import org.codehaus.jackson.map.annotate.JsonSerialize;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GrantRevokeData implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
+	private static final Logger LOGGER = LoggerFactory.getLogger(GrantRevokeData.class);
 
 	private String        grantor;
 	private String        repositoryName;
@@ -150,7 +153,7 @@ public class GrantRevokeData implements java.io.Serializable {
 		try {
 			return JsonUtilsV2.objToJson(this);
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.error("Failed to serialize GrantRevokeData to JSON", e);
 		}
 		
 		return "";
@@ -226,7 +229,7 @@ public class GrantRevokeData implements java.io.Serializable {
 			try {
 				return JsonUtilsV2.objToJson(this);
 			} catch (Exception e) {
-				e.printStackTrace();
+				LOGGER.error("Failed to serialize PermMap to JSON", e);
 			}
 			
 			return "";

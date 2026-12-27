@@ -26,6 +26,8 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
@@ -54,6 +56,7 @@ import org.xml.sax.SAXException;
 
 public class XmlConfigChanger {
 
+	private static final Logger LOGGER = Logger.getLogger(XmlConfigChanger.class.getName());
 	private static final String EMPTY_TOKEN = "%EMPTY%";
 	private static final String EMPTY_TOKEN_VALUE = "";
 
@@ -79,7 +82,7 @@ public class XmlConfigChanger {
 		catch(Throwable t) {
 			System.err.println("*************************************************************************");
 			System.err.println("******* ERROR: unable to process xml configuration changes due to error:" + t.getMessage());
-			t.printStackTrace();
+			LOGGER.log(Level.SEVERE, "Unable to process xml configuration changes", t);
 			System.err.println("*************************************************************************");
 			System.exit(1);
 		}
@@ -436,7 +439,7 @@ public class XmlConfigChanger {
 				installProperties.load(in);
 			} catch (IOException ioe) {
 				System.err.println("******* ERROR: load file failure. The reason: " + ioe.getMessage());
-				ioe.printStackTrace();
+				LOGGER.log(Level.SEVERE, "Failed to load install properties file", ioe);
 			}
 		}
 		// To support environment variable, we will add all environment variables to the Properties

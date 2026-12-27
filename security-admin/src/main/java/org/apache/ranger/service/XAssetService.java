@@ -43,6 +43,8 @@ import org.apache.ranger.entity.XXTrxLog;
 import org.apache.ranger.util.RangerEnumUtil;
 import org.apache.ranger.view.VXAsset;
 import org.codehaus.jackson.type.TypeReference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -50,6 +52,8 @@ import org.springframework.stereotype.Service;
 @Service
 @Scope("singleton")
 public class XAssetService extends XAssetServiceBase<XXAsset, VXAsset> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(XAssetService.class);
 
 	@Autowired
 	JSONUtil jsonUtil;
@@ -326,13 +330,13 @@ public class XAssetService extends XAssetServiceBase<XXAsset, VXAsset> {
 				
 			}
 		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
+			LOGGER.error("Invalid argument while building asset transaction log", e);
 		} catch (IllegalAccessException e) {
-			e.printStackTrace();
+			LOGGER.error("Illegal access while building asset transaction log", e);
 		} catch (NoSuchFieldException e) {
-			e.printStackTrace();
+			LOGGER.error("Field not found while building asset transaction log", e);
 		} catch (SecurityException e) {
-			e.printStackTrace();
+			LOGGER.error("Security error while building asset transaction log", e);
 		}
 		
 		return trxLogList;

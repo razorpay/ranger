@@ -20,6 +20,8 @@
  package org.apache.ranger.credentialapi;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hadoop.conf.Configuration;
@@ -28,6 +30,8 @@ import org.apache.hadoop.security.alias.CredentialProviderFactory;
 import org.apache.hadoop.security.alias.JavaKeyStoreProvider;
 
 public class CredentialReader {
+
+  private static final Logger LOGGER = Logger.getLogger(CredentialReader.class.getName());
 
   public static String getDecryptedString(String CrendentialProviderPath,String alias, String storeType) {
 	  String credential=null;
@@ -88,7 +92,7 @@ public class CredentialReader {
 			  }
 		  }
 	  }catch(Exception ex){
-		  ex.printStackTrace();
+		  LOGGER.log(Level.SEVERE, "Failed to read credential", ex);
 		  credential=null;
 	  }
 	  return credential;
