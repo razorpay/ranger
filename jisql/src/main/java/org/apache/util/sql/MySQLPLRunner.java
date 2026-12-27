@@ -31,12 +31,15 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
 public class MySQLPLRunner {
 
+    private static final Logger LOGGER = Logger.getLogger(MySQLPLRunner.class.getName());
     private static final String DEFAULT_DELIMITER = ";";
     private Connection connection;
     private boolean stopOnError;
@@ -331,7 +334,7 @@ public class MySQLPLRunner {
           }
           catch (InstantiationException ie) {
               System.err.println("Cannot instantiate the driver class \"" + driverName + "\"");
-              ie.printStackTrace(System.err);
+              LOGGER.log(Level.SEVERE, "Failed to instantiate JDBC driver class " + driverName, ie);
           }
           catch (IllegalAccessException iae) {
               System.err.println("Cannot instantiate the driver class \"" + driverName + "\" because of an IllegalAccessException");

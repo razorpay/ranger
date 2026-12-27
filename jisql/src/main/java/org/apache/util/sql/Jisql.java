@@ -30,6 +30,8 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import joptsimple.OptionParser;
 import joptsimple.OptionSet;
@@ -211,6 +213,7 @@ import org.apache.util.outputformatter.JisqlFormatter;
  * </p>
  */
 public class Jisql {
+	private static final Logger LOGGER = Logger.getLogger(Jisql.class.getName());
 	//Sybase SQL Anywhere JDBC4-Type2 (Native) Driver
 	private static final String sapJDBC4SqlAnywhereDriverName= "sap.jdbc4.sqlanywhere.IDriver";
 	private static final String sybaseJDBC4SqlAnywhereDriverName= "sybase.jdbc4.sqlanywhere.IDriver";
@@ -260,7 +263,7 @@ public class Jisql {
             jisql.parseArgs(argv);
         }
         catch (Throwable t) {
-            t.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to parse Jisql arguments", t);
             jisql.usage();
             System.exit(1);
         }
@@ -269,7 +272,7 @@ public class Jisql {
             jisql.run();
         }
         catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to run Jisql", e);
             System.exit(1);
         }
 
@@ -326,7 +329,7 @@ public class Jisql {
         catch (InstantiationException ie) {
         	isExit=true;
             System.err.println("Cannot instantiate the driver class \"" + driverName + "\"");
-            ie.printStackTrace(System.err);
+            LOGGER.log(Level.SEVERE, "Failed to instantiate JDBC driver class " + driverName, ie);
         }
         catch (IllegalAccessException iae) {
         	isExit=true;
@@ -370,7 +373,7 @@ public class Jisql {
             }
             catch (FileNotFoundException fnfe) {
             	System.err.println("Unable to open file \"" + inputFileName + "\"");
-                fnfe.printStackTrace(System.err);
+                LOGGER.log(Level.SEVERE, "Unable to open input file " + inputFileName, fnfe);
                 throw fnfe;
             }
         }
@@ -514,7 +517,7 @@ public class Jisql {
                 throw sqle;
             }
             catch (Exception e) {
-                e.printStackTrace(System.err);
+                LOGGER.log(Level.SEVERE, "Unexpected error while executing SQL query", e);
             }
 
             if (inputQuery != null)

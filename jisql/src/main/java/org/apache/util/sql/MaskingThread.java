@@ -18,9 +18,12 @@
  */
 package org.apache.util.sql;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class MaskingThread extends Thread
 {
+    private static final Logger LOGGER = Logger.getLogger(MaskingThread.class.getName());
     private boolean stop = false;
     private String prompt = null;
 
@@ -46,7 +49,7 @@ public class MaskingThread extends Thread
             }
             catch (InterruptedException iex)
             {
-                iex.printStackTrace();
+                LOGGER.log(Level.SEVERE, "Masking thread interrupted", iex);
             }
             if (!stop)
             {

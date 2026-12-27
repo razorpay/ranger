@@ -28,8 +28,12 @@ import java.util.Arrays;
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.security.alias.CredentialShell;
 import org.apache.hadoop.util.GenericOptionsParser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class buildks {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(buildks.class);
 	public static void main(String[] args) {
 		buildks buildksOBJ=new buildks();
 		String command=null;
@@ -51,7 +55,7 @@ public class buildks {
 				System.exit(1);
 			}
 		}catch(Exception ex){
-			ex.printStackTrace();
+			LOGGER.error("Failed to execute credential builder command", ex);
 			System.exit(1);
 		}
 	}
@@ -109,7 +113,7 @@ public class buildks {
 	    		}
 	    	}
 	    }catch(Exception ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to create credential", ex);
     	}
 		return returnCode;
 	}	
@@ -163,9 +167,9 @@ public class buildks {
 			returnCode= cs.run(finalArgs);
 	    	//if response code is zero then success else failure	    	
 		}catch(IOException ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to create keystore", ex);
     	} catch(Exception ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to create keystore", ex);
     	}
 		return returnCode;
 	}
@@ -225,9 +229,9 @@ public class buildks {
 	    	//if response code is zero then success else failure	    	
 	    	//System.out.println("Response Code:"+returnCode);	    	
 		}catch(IOException ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to create credential from user input", ex);
     	} catch(Exception ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to create credential from user input", ex);
     	}
 		return returnCode;
 	}	
@@ -265,9 +269,9 @@ public class buildks {
 	    	//if response code is zero then success else failure	    	
 	    	//System.out.println("Response Code:"+returnCode);	    	
 		}catch(IOException ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to list credentials", ex);
     	} catch(Exception ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to list credentials", ex);
     	}
 		return returnCode;
 	}	
@@ -308,9 +312,9 @@ public class buildks {
 	    	//if response code is zero then success else failure	    	
 	    	//System.out.println("Response Code:"+returnCode);	    	
 		}catch(IOException ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to delete credential", ex);
     	} catch(Exception ex){
-    		ex.printStackTrace();
+    		LOGGER.error("Failed to delete credential", ex);
     	}
 		return returnCode;
 	}	
@@ -369,7 +373,7 @@ public class buildks {
     		System.out.println("Invalid input or runtime error! Please try again.");
     		System.out.println("Input:"+command+" "+alias+" "+valueOption+" "+credential+" "+providerOption+" "+providerPath);
 			displaySyntax("create", storeType);
-    		ex.printStackTrace();
+    		LOGGER.error("Invalid create command input", ex);
     		return false;
     	}            	
     	return isValid;
@@ -405,7 +409,7 @@ public class buildks {
 			System.out.println("Invalid input or runtime error! Please try again.");
 			System.out.println("Input:"+command+" "+providerOption+" "+providerPath);
 			displaySyntax("list", storeTpe);
-			ex.printStackTrace();
+			LOGGER.error("Invalid list command input", ex);
 			return false;
 		}
 		return isValid;
@@ -480,7 +484,7 @@ public class buildks {
 				System.out.println("Alias "+ alias +" does not exist!!");
 			}
 			}catch(Exception ex){
-				ex.printStackTrace();
+				LOGGER.error("Failed to get credential", ex);
 			}
 			return tempCredential;
 	}
@@ -521,7 +525,7 @@ public class buildks {
 			System.out.println("Invalid input or runtime error! Please try again.");
 			System.out.println("Input:"+command+" "+alias+" "+providerOption+" "+providerPath);
 			displaySyntax("get", storeType);
-			ex.printStackTrace();
+			LOGGER.error("Invalid get command input", ex);
 			return false;
 		}
 		return isValid;
@@ -544,7 +548,7 @@ public class buildks {
 			}
 		} catch (Throwable e) {
 			System.out.println("Unable to find the value of [" + fieldName + "] field in the Class [" + cs.getClass().getName() + "]. Skiping -f option");
-			e.printStackTrace();
+			LOGGER.error("Failed to read credential shell interactive mode", e);
 			ret = false;
 		}
 		

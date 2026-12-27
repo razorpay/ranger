@@ -26,8 +26,12 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.security.alias.CredentialProvider;
 import org.apache.hadoop.security.alias.CredentialProviderFactory;
 import org.apache.hadoop.security.alias.JavaKeyStoreProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class CredentialReader {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(CredentialReader.class);
 
   public static String getDecryptedString(String CrendentialProviderPath,String alias, String storeType) {
 	  String credential=null;
@@ -88,7 +92,7 @@ public class CredentialReader {
 			  }
 		  }
 	  }catch(Exception ex){
-		  ex.printStackTrace();
+		  LOGGER.error("Failed to read credential", ex);
 		  credential=null;
 	  }
 	  return credential;
