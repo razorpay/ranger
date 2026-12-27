@@ -209,12 +209,12 @@ public class MySQLPLRunner {
                         rs.close();
                     	}
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in runScript", e);
                     }
                     try {
                         statement.close();
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in runScript", e);
                         // Ignore to workaround a bug in Jakarta DBCP
                     }
                     Thread.yield();
@@ -324,20 +324,20 @@ public class MySQLPLRunner {
     	
     	  }
           catch (SQLException sqle) {
-        	  sqle.printStackTrace();
+        	  java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in main", sqle);
           }
           catch (ClassNotFoundException cnfe) {
               System.err.println("Cannot find the driver class \"" + driverName + "\" in the current classpath.");
           }
           catch (InstantiationException ie) {
               System.err.println("Cannot instantiate the driver class \"" + driverName + "\"");
-              ie.printStackTrace(System.err);
+              java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in main", ie);
           }
           catch (IllegalAccessException iae) {
               System.err.println("Cannot instantiate the driver class \"" + driverName + "\" because of an IllegalAccessException");
-              iae.printStackTrace(System.err);
+              java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in main", iae);
           }catch (Exception sqle) {
-        	  sqle.printStackTrace();
+        	  java.util.logging.Logger.getLogger(MySQLPLRunner.class.getName()).log(java.util.logging.Level.SEVERE, "Error in main", sqle);
           }
           finally {
               if (con != null) {
