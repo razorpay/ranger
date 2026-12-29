@@ -263,8 +263,7 @@ public class ElasticSearchIndexBootStrapper extends Thread {
 						}
 					}
 				} catch (Exception e) {
-					LOG.severe("Unable to create Index. Reason:" + e.toString());
-					LOG.log(java.util.logging.Level.SEVERE, "Error in createIndex", e);
+					LOG.log(java.util.logging.Level.SEVERE, "Unable to create Index. Reason:" + e.toString(), e);
 				}
 			} else {
 				LOG.info("Index " + this.index + " is already created.");
