@@ -504,7 +504,7 @@ public class RangerKrbFilter implements Filter {
       }
     } catch (AuthenticationException ex) {
       // exception from the filter itself is fatal
-      LOG.error("Error in doFilter", ex);
+      LOG.error("Error in doFilter: " + ex.getMessage());
       errCode = HttpServletResponse.SC_FORBIDDEN;
       authenticationEx = ex;
       LOG.warn("Authentication exception: " + ex.getMessage(), ex);
